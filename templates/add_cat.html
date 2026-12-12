@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить кота — Каталог Котов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>😺 Новый кот</h1>
+
+        <form method="post" class="form">
+            <label>Имя
+                <input type="text" name="name" required>
+            </label>
+            <label>Порода
+                <input type="text" name="breed" required>
+            </label>
+            <label>Возраст
+                <input type="number" name="age" min="0" required>
+            </label>
+            <label>Описание
+                <textarea name="description" rows="3"></textarea>
+            </label>
+            <div class="buttons">
+                <button type="submit" class="btn">Сохранить</button>
+                <a class="btn secondary" href="{{ url_for('index') }}">Отмена</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

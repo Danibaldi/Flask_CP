@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог Котов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🐱 Каталог Котов</h1>
+
+        <div class="toolbar">
+            <form method="get" action="{{ url_for('index') }}" class="search-form">
+                <input type="text" name="q" placeholder="Поиск по имени..." value="{{ query }}">
+                <button type="submit">Найти</button>
+            </form>
+            <a class="btn" href="{{ url_for('add_cat') }}">+ Добавить кота</a>
+        </div>
+
+        {% if cats %}
+        <table>
+            <tr>
+                <th>Имя</th>
+                <th>Порода</th>
+                <th>Возраст</th>
+                <th>Описание</th>
+                <th>Действия</th>
+            </tr>
+            {% for cat in cats %}
+            <tr>
+                <td>{{ cat.name }}</td>
+                <td>{{ cat.breed }}</td>
+                <td>{{ cat.age }}</td>
+                <td>{{ cat.description }}</td>
+                <td>
+                    <a href="{{ url_for('edit_cat', cat_id=cat.id) }}">Редактировать</a>
+                    <form method="post" action="{{ url_for('delete_cat', cat_id=cat.id) }}" class="inline">
+                        <button type="submit" class="link-btn">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="empty">Коты не найдены 😿</p>
+        {% endif %}
+    </div>
+</body>
+</html>
